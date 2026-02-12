@@ -1,0 +1,16 @@
+{
+  "id": "faust_orbit_ui",
+  "vendor": "FaustOrbit",
+  "version": "0.1.0",
+  "name": "Faust Orbit UI",
+  "description": "Native C++/JUCE Orbit UI engine and component",
+  "website": "https://github.com/faustorbit/faust-orbit-ui",
+  "license": "MIT",
+  "dependencies": [
+    "juce_core",
+    "juce_events",
+    "juce_graphics",
+    "juce_gui_basics"
+  ],
+  "minimumCppStandard": 17
+}

@@ -164,6 +164,51 @@ Check both:
 - `src/`: package source
 - `dist/`: build output
 - `demo/`: browser demo app
+- `cpp/`: C++ core port + tests
+- `modules/faust_orbit_ui/`: JUCE module for native Orbit UI
+- `juce-plugin/`: JUCE plugin using the native Orbit module
+
+## JUCE 8 Native Plugin
+
+This repo includes a JUCE plugin target that uses a native C++ Orbit component (no WebView).
+
+### Build prerequisites
+
+- JUCE 8 (CMake package or source tree)
+- CMake 3.22+
+- C++17 toolchain
+
+### Build steps
+
+1. Configure plugin build:
+
+```bash
+cmake -S . -B build -DFAUST_ORBIT_BUILD_CPP_CORE=OFF -DFAUST_ORBIT_BUILD_JUCE_PLUGIN=ON -Djuce_DIR=/path/to/JUCE/lib/cmake/JUCE
+```
+
+If you keep JUCE as a source checkout, use:
+
+```bash
+cmake -S . -B build -DFAUST_ORBIT_BUILD_JUCE_PLUGIN=ON -DJUCE_SOURCE_DIR=/path/to/JUCE
+```
+
+Or let CMake fetch JUCE automatically:
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DFAUST_ORBIT_BUILD_CPP_CORE=OFF -DFAUST_ORBIT_BUILD_JUCE_PLUGIN=ON -DFAUST_ORBIT_FETCH_JUCE=ON
+```
+
+2. Build:
+
+```bash
+cmake --build build -j
+```
+
+3. Run standalone:
+
+```bash
+open -n "build/juce-plugin/FaustOrbitPlugin_artefacts/Debug/Standalone/Faust Orbit Plugin.app"
+```
 
 ## Publishing Checklist
 
